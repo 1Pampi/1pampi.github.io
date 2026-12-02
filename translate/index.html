@@ -110,7 +110,7 @@ let chosen = null, result = null, progress = null;
 
 // Translating here needs an account (the same one as the app). The session
 // is the account server's own token, kept in this browser only.
-const AUTH = "https://82-70-216-156.sslip.io", ANON = "sb_publishable_LhGNPXbpox5VZC3zshJidh_yB4zkVHz";
+const AUTH = "https://lwzeqijywznsggpcxrxl.supabase.co", ANON = "sb_publishable_sOR1tgfafqKiysTm9kcvIQ_5ONyQEen";
 let account = null;
 function loadSession() { try { return JSON.parse(localStorage.getItem("at_session") || "null"); } catch (e) { return null; } }
 function saveSession(s) { try { localStorage.setItem("at_session", JSON.stringify(s)); } catch (e) {} }
@@ -294,7 +294,7 @@ async function englishFor(item, spot) {
 // review.py): 40 lines a batch with the 6 before as context, 3 at once like
 // the app. A fix is kept only if it passes the app's own checks. Anything
 // the server can't do leaves the translation as it is.
-const SERVER = "https://82-70-216-156.sslip.io";
+const SERVER = "https://animetranslator.tailaf87a1.ts.net";
 function token() { const s = loadSession(); return s && s.access_token; }
 function acceptable(old, fix) {
   fix = (fix || "").trim();
