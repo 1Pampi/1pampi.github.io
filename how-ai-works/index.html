@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>איך הבינה המלאכותית שלנו מתרגמת - AnimeTranslator</title>
+<meta name="description" content="מסע בתלת ממד דרך כל השלבים שעוברת שורת כתובית: מהשמע או מהקובץ, דרך הדמויות ומילון הסדרה, התרגום והבודק, ועד כתובית בעברית שאפשר לקרוא.">
+<meta property="og:title" content="איך הבינה המלאכותית של AnimeTranslator מתרגמת">
+<meta property="og:description" content="עשרה שלבים, שורה אחת, בתלת ממד.">
+<meta property="og:image" content="/site/og.jpg">
+<link rel="icon" href="/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0e10; --surface: #17191d; --line: #2a2d33; --text: #ececee; --muted: #a3a6ad;
+  --accent: #2dd4bf; --accent-2: #f5b84b; --warn: #fb7185; --ok: #4ade80;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: "Rubik", system-ui, sans-serif; line-height: 1.6; overflow-x: hidden; }
+a { color: var(--accent); }
+#space { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; }
+.vignette { position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 30%, rgba(13,14,16,.55) 70%, rgba(13,14,16,.95) 100%); }
+
+header.top { position: fixed; top: 0; inset-inline: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 14px 22px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-weight: 700; }
+.brand .mark { width: 30px; height: 30px; border-radius: 8px; background: #000; border: 1px solid var(--line); display: grid; place-items: center; color: var(--accent); font-weight: 800; }
+.top .spacer { flex: 1; }
+.top .btn { font: inherit; font-size: 14px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: rgba(23,25,29,.7); color: var(--text); text-decoration: none; backdrop-filter: blur(8px); cursor: pointer; }
+.top .btn:hover { border-color: var(--accent); }
+
+main { position: relative; z-index: 2; perspective: 1400px; }
+section.stage { min-height: 100vh; display: flex; align-items: center; padding: 90px 6vw 170px; scroll-snap-align: center; }
+section.stage:nth-of-type(even) { justify-content: flex-end; }
+.card { width: min(520px, 100%); padding: 30px 32px; border-radius: 22px;
+  background: linear-gradient(160deg, rgba(30,33,38,.82), rgba(17,19,22,.72));
+  border: 1px solid rgba(255,255,255,.07); box-shadow: 0 30px 80px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,255,255,.06);
+  backdrop-filter: blur(14px); transform-style: preserve-3d; will-change: transform, opacity; }
+.num { font-size: 13px; letter-spacing: .14em; color: var(--accent); font-weight: 700; }
+.card h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.1; margin: 8px 0 14px; font-weight: 800; transform: translateZ(40px); }
+.card p { color: #cfd1d6; margin: 0 0 12px; font-size: 17px; }
+.card .fact { display: flex; gap: 12px; align-items: baseline; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); transform: translateZ(25px); }
+.fact b { font-size: 34px; color: var(--accent); font-weight: 800; white-space: nowrap; }
+.fact span { color: var(--muted); font-size: 15px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.chip { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: rgba(45,212,191,.1); color: var(--accent); border: 1px solid rgba(45,212,191,.25); }
+
+.hero { justify-content: center !important; text-align: center; }
+.hero .card { width: min(760px, 100%); background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+.hero h1 { font-size: clamp(40px, 7vw, 86px); line-height: 1.02; margin: 10px 0 18px; font-weight: 800; letter-spacing: -.01em; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p { font-size: clamp(17px, 2vw, 21px); color: #cfd1d6; }
+.scroll-hint { margin-top: 26px; color: var(--muted); font-size: 14px; }
+.scroll-hint i { display: inline-block; animation: bob 1.6s ease-in-out infinite; font-style: normal; }
+@keyframes bob { 50% { transform: translateY(6px); } }
+
+/* The one subtitle line travelling through every stage */
+.line-dock { position: fixed; bottom: 64px; inset-inline: 0; z-index: 4; display: flex; justify-content: center; pointer-events: none; padding: 0 16px; }
+.line { pointer-events: auto; max-width: 720px; width: 100%; padding: 12px 18px 14px; border-radius: 16px; background: rgba(0,0,0,.72); border: 1px solid var(--line); backdrop-filter: blur(10px); text-align: center; }
+.line .label { font-size: 12px; color: var(--muted); letter-spacing: .08em; }
+.line .text { font-size: clamp(20px, 2.6vw, 28px); font-weight: 700; min-height: 1.4em; text-shadow: 0 2px 0 #000; }
+.line .text .fix { color: var(--ok); }
+.line .text .bad { color: var(--warn); text-decoration: line-through; }
+.line .meta { display: flex; justify-content: center; gap: 14px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.line .bar { height: 4px; border-radius: 4px; background: var(--line); margin: 8px auto 0; max-width: 260px; overflow: hidden; }
+.line .bar i { display: block; height: 100%; width: 40%; background: var(--accent-2); transition: width .8s cubic-bezier(.2,.8,.2,1); }
+
+/* The time rail - the fourth dimension */
+nav.rail { position: fixed; bottom: 18px; inset-inline: 0; z-index: 4; display: flex; justify-content: center; }
+nav.rail ol { list-style: none; margin: 0; padding: 8px 14px; display: flex; gap: 6px; border-radius: 999px; background: rgba(23,25,29,.75); border: 1px solid var(--line); backdrop-filter: blur(8px); }
+nav.rail button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 11px "Rubik", sans-serif; cursor: pointer; padding: 0; transition: all .25s; }
+nav.rail button[aria-current="step"] { background: var(--accent); color: #042f2c; border-color: var(--accent); transform: scale(1.15); }
+nav.rail button:hover { border-color: var(--accent); }
+nav.rail button:focus-visible, .top .btn:focus-visible, .cta a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.cta a { text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 700; }
+.cta .primary { background: var(--accent); color: #042f2c; }
+.cta .ghost { border: 1px solid var(--line); color: var(--text); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (max-width: 700px) {
+  section.stage, section.stage:nth-of-type(even) { justify-content: center; padding: 80px 16px 190px; }
+  .card { padding: 22px; }
+  nav.rail button { width: 22px; height: 22px; font-size: 10px; }
+  nav.rail ol { gap: 4px; padding: 6px 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .card { transform: none !important; opacity: 1 !important; }
+  .scroll-hint i { animation: none; }
+}
+</style>
+</head>
+<body>
+<canvas id="space" aria-hidden="true"></canvas>
+<div class="vignette"></div>
+
+<header class="top">
+  <a class="brand" href="/"><span class="mark">א</span> AnimeTranslator</a>
+  <span class="spacer"></span>
+  <button class="btn" id="motion" type="button" aria-pressed="false">עצירת תנועה</button>
+  <a class="btn" href="/">לאתר</a>
+</header>
+
+<main>
+  <section class="stage hero" id="s0" data-stage="0">
+    <div class="card">
+      <div class="num">מסע של שורה אחת</div>
+      <h1>מה קורה לכתובית<br>בתוך <em>הבינה המלאכותית</em> שלנו</h1>
+      <p>שורה אחת מפרק אנימה עוברת עשרה שלבים עד שהיא מופיעה אצלכם בעברית. גללו, ותעופו איתה דרך כולם.</p>
+      <div class="scroll-hint">גללו למטה או השתמשו בחצים <i>↓</i></div>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="1" aria-labelledby="h1">
+    <div class="card">
+      <div class="num">שלב 01 · מאיפה הטקסט מגיע</div>
+      <h2 id="h1">קודם כול, לשמוע</h2>
+      <p>אם יש כתוביות בתוך הקובץ, האפליקציה מוציאה אותן. אין? היא מאזינה לשמע ומתמללת אותו בעצמה, עם מודל דיבור שרץ על המחשב שלכם.</p>
+      <p>הכול קורה אצלכם, לפני שמשהו נשלח החוצה.</p>
+      <div class="chips"><span class="chip">כתוביות מהקובץ</span><span class="chip">קובץ כתוביות חיצוני</span><span class="chip">זיהוי דיבור במחשב</span></div>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="2" aria-labelledby="h2">
+    <div class="card">
+      <div class="num">שלב 02 · גשר בין שפות</div>
+      <h2 id="h2">יפנית? קודם לאנגלית</h2>
+      <p>כשהמקור ביפנית, יש שלב נפרד שמתרגם קודם לאנגלית. כל מה שבא אחריו עובד על טקסט ברור ואחיד, וזה מוריד טעויות בהמשך.</p>
+      <p>אפשר לבחור ספק אחר לכל שלב, ואם אחד נעצר, האפליקציה עוצרת ושואלת.</p>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="3" aria-labelledby="h3">
+    <div class="card">
+      <div class="num">שלב 03 · שירים</div>
+      <h2 id="h3">פתיח וסיום? כבר תורגמו</h2>
+      <p>שיר הפתיחה חוזר בכל פרק. יש זיכרון תרגום: שורה שתורגמה פעם אחת לא נשלחת שוב, כך שלא משלמים פעמיים מהמכסה שלכם.</p>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="4" aria-labelledby="h4">
+    <div class="card">
+      <div class="num">שלב 04 · מי מדבר אל מי</div>
+      <h2 id="h4">הדמויות והמילון של הסדרה</h2>
+      <p>בעברית "חכה" ו"חכי" זה לא אותו דבר. לכן הבינה המלאכותית מקבלת רשימת דמויות של הסדרה: מי בן, מי בת, ומי פונה אל מי.</p>
+      <p>ותיקון שעשיתם בפרק הראשון, למשל שם של דמות, נשמר במילון הסדרה ומגיע לכל הפרקים הבאים.</p>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="5" aria-labelledby="h5">
+    <div class="card">
+      <div class="num">שלב 05 · התרגום עצמו</div>
+      <h2 id="h5">מנות, עם זיכרון של מה שהיה</h2>
+      <p>הפרק נשלח במנות. כל מנה רואה את השורות שלפניה, וגם רק את מילות המילון שבאמת מופיעות בה, כדי שהתרגום יישאר עקבי מהשורה הראשונה עד האחרונה.</p>
+      <p>הוראות התרגום נכתבו לפי כללי הכתוביות המקצועיים בעברית: עד שתי שורות, משפטים קצרים, ושמות שנשארים שמות.</p>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="6" aria-labelledby="h6">
+    <div class="card">
+      <div class="num">שלב 06 · מה שכתוב על המסך</div>
+      <h2 id="h6">גם השלטים מתורגמים</h2>
+      <p>שלט ברחוב, מכתב, כותרת של פרק. טקסט שמופיע בתוך התמונה מזוהה, מתורגם, ומוצג במקום שלו על המסך.</p>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="7" aria-labelledby="h7">
+    <div class="card">
+      <div class="num">שלב 07 · הבודק</div>
+      <h2 id="h7">בינה מלאכותית שבודקת את עצמה</h2>
+      <p>אחרי התרגום עובר בודק נפרד על כל הפרק ומחפש טעויות: זכר ונקבה, פנייה לא נכונה, שורה שלא תורגמה, משמעות שהתהפכה.</p>
+      <p>בדקנו אותו בצורה הוגנת: שתלנו טעויות בכוונה בתרגום טוב, וספרנו כמה הוא מוצא.</p>
+      <div class="fact"><b>96%-100%</b><span>מהטעויות שנשתלו נתפסו (לפני השיפור: 78%)</span></div>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="8" aria-labelledby="h8">
+    <div class="card">
+      <div class="num">שלב 08 · זמן לקרוא</div>
+      <h2 id="h8">כתובית שמספיקים לקרוא</h2>
+      <p>עברית לפעמים ארוכה יותר מהמקור. שורה שמהירה מדי לקריאה נשארת על המסך עוד קצת, בלי לדרוס את השורה הבאה.</p>
+      <p>ורווח קטנטן בין שתי שורות, שגורם לכתובית להבהב, מתוקן לשני פריימים בדיוק.</p>
+      <div class="fact"><b>90,078</b><span>מעברים אמיתיים בין שורות נבדקו כדי לכוון את זה</span></div>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="9" aria-labelledby="h9">
+    <div class="card">
+      <div class="num">שלב 09 · לומדת מכל פרק</div>
+      <h2 id="h9">הפרק הבא כבר יודע יותר</h2>
+      <p>כשהפרק נגמר, מילון הסדרה מתעדכן ברקע: שמות, מונחים וניסוחים. זה לא מעכב את הפרק שלכם, ואם משהו נכשל, הפרק בכל זאת מוכן.</p>
+    </div>
+  </section>
+
+  <section class="stage" data-stage="10" aria-labelledby="h10">
+    <div class="card">
+      <div class="num">שלב 10 · אל המסך</div>
+      <h2 id="h10">ועכשיו, לצפות</h2>
+      <p>קובץ כתוביות ליד הפרק, כתוביות צרובות בתוך הסרטון, ספריית קהילה עם ציון איכות, ותוסף לסטרימיו שמראה את התרגום מיד.</p>
+      <p>הכול בחינם, והמפתח שלכם נשאר במחשב שלכם.</p>
+      <div class="cta"><a class="primary" href="/#download">להורדת האפליקציה</a><a class="ghost" href="/translate/">לתרגם בדפדפן</a></div>
+    </div>
+  </section>
+</main>
+
+<div class="line-dock" aria-live="polite">
+  <div class="line">
+    <div class="label" id="lineLabel">השורה שלנו</div>
+    <div class="text" id="lineText" dir="auto">♪ ♪ ♪</div>
+    <div class="meta" id="lineMeta"></div>
+    <div class="bar" aria-hidden="true"><i id="lineBar"></i></div>
+  </div>
+</div>
+
+<nav class="rail" aria-label="שלבים">
+  <ol id="rail"></ol>
+</nav>
+
+<script>
+(() => {
+  "use strict";
+  const stages = [...document.querySelectorAll("section.stage")];
+  const N = stages.length;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  let still = reduce.matches;
+
+  // ---- What our one line looks like at each stage ----
+  const LINE = [
+    { l: "השורה שלנו", t: "♪ ♪ ♪", m: [], b: 0 },
+    { l: "שמע ← טקסט (במחשב שלכם)", t: "お兄ちゃん、待ってよ！", m: ["דוברת: ?", "00:12:04"], b: 30 },
+    { l: "שלב ביניים: אנגלית", t: "Big brother, wait for me!", m: ["יפנית ← אנגלית"], b: 30 },
+    { l: "זיכרון תרגום", t: "Big brother, wait for me!", m: ["לא שיר פתיחה", "נשלחת לתרגום"], b: 30 },
+    { l: "מי מדבר אל מי", t: "Big brother, wait for me!", m: ["דוברת: מיקה (בת)", "פונה אל: הארו (בן)", "מילון: Big brother → אחי"], b: 30 },
+    { l: "טיוטה ראשונה", t: "אחי, חכי לי!", m: ["מנה 7 מתוך 24", "רואה 6 שורות קודמות"], b: 30 },
+    { l: "שלטים על המסך", t: "אחי, חכי לי!", m: ["שלט: \"תחנת רכבת\" ← בפינה העליונה"], b: 30 },
+    { l: "הבודק מצא טעות", t: '<span class="bad">חכי</span> → אחי, <span class="fix">חכה</span> לי!', m: ["פנייה לבן, לא לבת"], b: 30 },
+    { l: "זמן קריאה", t: "אחי, חכה לי!", m: ["0.9 שנ׳ ← 1.4 שנ׳", "קצב קריאה נוח"], b: 75 },
+    { l: "נשמר במילון הסדרה", t: "אחי, חכה לי!", m: ["הארו = בן", "Big brother → אחי"], b: 75 },
+    { l: "מוכן לצפייה", t: "אחי, חכה לי!", m: ["✓ עברית", "✓ זכר ונקבה", "✓ זמן קריאה"], b: 75 },
+  ];
+  const lab = document.getElementById("lineLabel"), txt = document.getElementById("lineText"),
+        meta = document.getElementById("lineMeta"), bar = document.getElementById("lineBar");
+  let shown = -1, scrambleTimer = 0;
+  const GLYPHS = "אבגדהוזחטיכלמנסעפצקרשת01ナミカ";
+  function setLine(i) {
+    if (i === shown) return;
+    shown = i;
+    const s = LINE[i];
+    lab.textContent = s.l;
+    meta.replaceChildren(...s.m.map(x => Object.assign(document.createElement("span"), { textContent: x })));
+    bar.style.width = s.b + "%";
+    bar.parentElement.style.visibility = s.b ? "visible" : "hidden";
+    clearInterval(scrambleTimer);
+    if (still || s.t.includes("<")) { txt.innerHTML = s.t; return; }
+    const target = s.t; let k = 0;
+    scrambleTimer = setInterval(() => {
+      k += 2;
+      let out = "";
+      for (let c = 0; c < target.length; c++)
+        out += c < k || target[c] === " " ? target[c] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
+      txt.textContent = out;
+      if (k >= target.length) { clearInterval(scrambleTimer); txt.textContent = target; }
+    }, 28);
+  }
+
+  // ---- The time rail ----
+  const rail = document.getElementById("rail");
+  stages.forEach((s, i) => {
+    const li = document.createElement("li"), b = document.createElement("button");
+    b.type = "button"; b.textContent = i === 0 ? "▶" : i;
+    b.setAttribute("aria-label", i === 0 ? "התחלה" : "שלב " + i);
+    b.addEventListener("click", () => stages[i].scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }));
+    li.append(b); rail.append(li);
+  });
+  const railBtns = [...rail.querySelectorAll("button")];
+
+  // ---- The 3D space (no libraries: points projected by hand) ----
+  const cv = document.getElementById("space"), ctx = cv.getContext("2d");
+  let W = 0, H = 0, DPR = 1;
+  function resize() {
+    DPR = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    cv.width = W * DPR; cv.height = H * DPR;
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  addEventListener("resize", resize); resize();
+
+  const GAP = 900;                    // distance between stations along the tunnel
+  const P = [];                       // [x, y, z, station, hue]
+  const EDGES = [];                   // pairs of point indexes (constellation)
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const TEAL = [45, 212, 191], GOLD = [245, 184, 75], ROSE = [251, 113, 133], GREEN = [74, 222, 128];
+  function add(x, y, z, st, col) { P.push([x, y, z + st * GAP, st, col || TEAL]); return P.length - 1; }
+
+  const shape = [
+    st => { for (let i = 0; i < 260; i++) { const a = rnd(0, 6.283), r = rnd(120, 520); add(Math.cos(a) * r, Math.sin(a) * r, rnd(-300, 300), st, i % 9 ? TEAL : GOLD); } },
+    st => { for (let i = 0; i < 220; i++) { const x = (i / 220 - .5) * 760; const env = Math.sin((i / 220) * Math.PI); add(x, Math.sin(i * .42) * 150 * env * (0.4 + Math.random() * .6), rnd(-20, 20), st); } },
+    st => { for (let i = 0; i < 240; i++) { const u = Math.acos(rnd(-1, 1)), v = rnd(0, 6.283), r = 230; add(r * Math.sin(u) * Math.cos(v), r * Math.cos(u), r * Math.sin(u) * Math.sin(v), st, i % 2 ? TEAL : GOLD); } },
+    st => { for (let i = 0; i < 260; i++) { const a = rnd(0, 6.283), b = rnd(0, 6.283); add((220 + 70 * Math.cos(b)) * Math.cos(a), 70 * Math.sin(b), (220 + 70 * Math.cos(b)) * Math.sin(a), st, i % 11 ? TEAL : GOLD); } },
+    st => { const nodes = []; for (let i = 0; i < 9; i++) { const a = i / 9 * 6.283; nodes.push(add(Math.cos(a) * rnd(150, 280), Math.sin(a) * rnd(120, 240), rnd(-120, 120), st, i % 2 ? GOLD : ROSE)); }
+            for (let i = 0; i < 9; i++) { EDGES.push([nodes[i], nodes[(i + 1) % 9]]); if (i % 3 === 0) EDGES.push([nodes[i], nodes[(i + 4) % 9]]); }
+            for (let i = 0; i < 120; i++) add(rnd(-380, 380), rnd(-260, 260), rnd(-200, 200), st); },
+    st => { for (let gx = 0; gx < 6; gx++) for (let gy = 0; gy < 4; gy++) for (let k = 0; k < 9; k++) add((gx - 2.5) * 120 + rnd(-30, 30), (gy - 1.5) * 110 + rnd(-30, 30), rnd(-30, 30) + (gx + gy) * 18, st, gx === 3 && gy === 1 ? GOLD : TEAL); },
+    st => { for (let i = 0; i < 260; i++) { const side = i % 4, t = rnd(-1, 1); const x = side < 2 ? t * 360 : (side === 2 ? -360 : 360), y = side < 2 ? (side ? -200 : 200) : t * 200; add(x, y, rnd(-10, 10), st, Math.abs(y + 160) < 50 && x > 120 ? GOLD : TEAL); } },
+    st => { for (let r = 0; r < 4; r++) for (let i = 0; i < 70; i++) { const a = i / 70 * 6.283; add(Math.cos(a) * (90 + r * 70), Math.sin(a) * (90 + r * 70), r * 40, st, r === 1 && i < 8 ? ROSE : (r === 3 ? GREEN : TEAL)); } },
+    st => { for (let i = 0; i < 120; i++) { const a = i / 120 * 6.283; add(Math.cos(a) * 260, Math.sin(a) * 260, 0, st); }
+            for (let i = 0; i < 60; i++) add(0, -i * 3.6, 10, st, GOLD); for (let i = 0; i < 45; i++) add(i * 3.2, 0, 10, st, GOLD); },
+    st => { for (let i = 0; i < 280; i++) { const t = i / 280 * 6.283 * 3; add(Math.cos(t) * 170, (i / 280 - .5) * 560, Math.sin(t) * 170, st, i % 2 ? TEAL : GOLD); } },
+    st => { for (let i = 0; i < 320; i++) { const u = Math.acos(rnd(-1, 1)), v = rnd(0, 6.283), r = rnd(40, 520); add(r * Math.sin(u) * Math.cos(v), r * Math.cos(u), r * Math.sin(u) * Math.sin(v), st, i % 5 ? GREEN : TEAL); } },
+  ];
+  shape.forEach((f, i) => f(i));
+  for (let i = 0; i < 700; i++) add(rnd(-1600, 1600), rnd(-1000, 1000), rnd(-600, (N + 1) * GAP), 0, [90, 95, 105]);
+  const DUST = P.length - 700;
+
+  let camZ = -650, targetZ = -650, mx = 0, my = 0, smx = 0, smy = 0, time = 0, active = 0;
+  addEventListener("pointermove", e => { mx = e.clientX / W - .5; my = e.clientY / H - .5; });
+
+  function progress() {
+    // A fractional stage index: 2.5 = halfway between stage 2 and 3.
+    const mid = innerHeight / 2;
+    for (let i = 0; i < N; i++) {
+      const r = stages[i].getBoundingClientRect();
+      const c = r.top + r.height / 2;
+      if (c >= mid || i === N - 1) {
+        if (i === 0) return 0;
+        const pr = stages[i - 1].getBoundingClientRect(), pc = pr.top + pr.height / 2;
+        return i - 1 + Math.min(1, Math.max(0, (mid - pc) / (c - pc)));
+      }
+    }
+    return N - 1;
+  }
+
+  function tiltCards() {
+    const mid = innerHeight / 2;
+    for (const s of stages) {
+      const card = s.querySelector(".card"); if (!card) continue;
+      const r = s.getBoundingClientRect();
+      const d = (r.top + r.height / 2 - mid) / innerHeight; // -1..1
+      if (still) { card.style.transform = ""; card.style.opacity = ""; continue; }
+      const side = s.matches(":nth-of-type(even)") ? 1 : -1;
+      card.style.transform = `translateZ(${-Math.abs(d) * 420}px) rotateX(${d * 28}deg) rotateY(${d * 22 * side}deg)`;
+      card.style.opacity = String(Math.max(0, 1 - Math.abs(d) * 1.25));
+    }
+  }
+
+  function frame(now) {
+    const dt = Math.min(50, now - (frame.last || now)); frame.last = now;
+    if (!still) time += dt / 1000;
+    const p = progress();
+    const a = Math.round(p);
+    if (a !== active || shown < 0) {
+      active = a; setLine(a);
+      railBtns.forEach((b, i) => i === a ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"));
+    }
+    targetZ = p * GAP - 650;
+    camZ += (targetZ - camZ) * (still ? 1 : 0.08);
+    smx += (mx - smx) * .05; smy += (my - smy) * .05;
+    tiltCards();
+
+    ctx.fillStyle = "#0d0e10"; ctx.fillRect(0, 0, W, H);
+    const F = Math.min(W, H) * 0.9, cx = W / 2 + (W > 700 ? (active % 2 ? -W * .16 : W * .16) * (active ? 1 : 0) : 0), cy = H * .45;
+    // The station drifts toward the side the card is not on.
+    frame.cx = frame.cx == null ? cx : frame.cx + (cx - frame.cx) * .06;
+    const ox = frame.cx, camX = smx * 220, camY = smy * 160;
+    const proj = new Float32Array(P.length * 3);
+    for (let i = 0; i < P.length; i++) {
+      const pt = P[i];
+      let x = pt[0], y = pt[1], z = pt[2];
+      if (i < DUST) {
+        // Each station turns slowly in its own time - the fourth dimension.
+        const st = pt[3], lz = z - st * GAP, ang = time * (0.18 + st * 0.015) + st;
+        const c = Math.cos(ang), s = Math.sin(ang);
+        const rx = x * c - lz * s, rz = x * s + lz * c;
+        const wob = st === 1 ? Math.sin(time * 3 + x * .02) * 25 : 0;
+        x = rx; y = y + wob; z = rz + st * GAP;
+      }
+      const dz = z - camZ;
+      if (dz < 20) { proj[i * 3 + 2] = -1; continue; }
+      const k = F / dz;
+      proj[i * 3] = ox + (x - camX) * k; proj[i * 3 + 1] = cy + (y - camY) * k; proj[i * 3 + 2] = k;
+    }
+    ctx.lineWidth = 1;
+    for (const [a1, b1] of EDGES) {
+      if (proj[a1 * 3 + 2] < 0 || proj[b1 * 3 + 2] < 0) continue;
+      const al = Math.min(.5, proj[a1 * 3 + 2] * 0.6);
+      ctx.strokeStyle = `rgba(245,184,75,${al})`;
+      ctx.beginPath(); ctx.moveTo(proj[a1 * 3], proj[a1 * 3 + 1]); ctx.lineTo(proj[b1 * 3], proj[b1 * 3 + 1]); ctx.stroke();
+    }
+    for (let i = 0; i < P.length; i++) {
+      const k = proj[i * 3 + 2]; if (k <= 0) continue;
+      const sx = proj[i * 3], sy = proj[i * 3 + 1];
+      if (sx < -20 || sx > W + 20 || sy < -20 || sy > H + 20) continue;
+      const pt = P[i], col = pt[4];
+      const focus = i < DUST ? (Math.abs(pt[3] - p) < .6 ? 1 : .35) : .45;
+      const al = Math.min(1, k * 1.4) * focus;
+      const size = Math.max(.6, Math.min(4.5, k * 2.6));
+      ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${al})`;
+      ctx.fillRect(sx - size / 2, sy - size / 2, size, size);
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // ---- Keyboard: arrows / space / page keys walk the stages ----
+  addEventListener("keydown", e => {
+    if (e.target.closest && e.target.closest("button, a, input")) { if (e.key !== "ArrowDown" && e.key !== "ArrowUp") return; }
+    const step = { ArrowDown: 1, PageDown: 1, ArrowLeft: 1, " ": 1, ArrowUp: -1, PageUp: -1, ArrowRight: -1 }[e.key];
+    if (!step) return;
+    e.preventDefault();
+    const n = Math.max(0, Math.min(N - 1, active + step));
+    stages[n].scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" });
+  });
+
+  const motionBtn = document.getElementById("motion");
+  function syncMotion() { motionBtn.textContent = still ? "הפעלת תנועה" : "עצירת תנועה"; motionBtn.setAttribute("aria-pressed", String(still)); }
+  motionBtn.addEventListener("click", () => { still = !still; syncMotion(); shown = -1; });
+  syncMotion();
+})();
+</script>
+</body>
+</html>
