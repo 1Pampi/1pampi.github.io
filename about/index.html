@@ -212,6 +212,22 @@ nav.top .links a:hover { color: var(--text); }
 .line.good { border-color: rgba(201,203,209,.45); }
 .line.good .he { color: var(--accent); }
 
+/* ---------------------------------------------------------------- the reviewer's corrections */
+.fixes { padding: 0 0 130px; }
+.fix-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.fix {
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 8px 48px; align-items: center;
+  padding: 26px 0; border-bottom: 1px solid var(--line);
+}
+.fix .en { margin: 0; color: var(--text); direction: ltr; text-align: right; }
+.fix .from { margin: 6px 0 0; color: var(--muted); font-size: 14px; }
+.fix .he p { margin: 0; text-wrap: pretty; }
+.fix .was { color: var(--muted); }
+.fix .he .now { margin-top: 4px; font-size: 21px; font-weight: 700; }
+.fix del { color: #f87171; text-decoration-thickness: 2px; }
+.fix ins { color: #4ade80; text-decoration: none; }
+.fixes .fine { color: var(--muted); font-size: 14px; margin: 22px 0 0; max-width: 70ch; }
+
 /* ---------------------------------------------------------------- how */
 .how { padding: 40px 0 130px; }
 .steps { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 10px; }
@@ -350,6 +366,7 @@ footer .end { margin-inline-start: auto; }
   .hero { align-items: end; }
   .bento { grid-template-columns: 1fr; }
   .bento .cell { grid-column: auto; grid-row: auto; }
+  .fix { grid-template-columns: 1fr; gap: 14px; }
   .steps { grid-template-columns: 1fr; gap: 40px; }
   .steps::before { display: none; }
   .dl { grid-template-columns: 1fr; }
@@ -535,6 +552,36 @@ padding:6px}.rail .logo,.rail .spacer{display:none}.rail .nav{width:auto;flex:1}
           <img src="/site/editor_table.webp" alt="טבלת השורות בעורך: מקור באנגלית ותרגום לעברית" width="820" height="570" loading="lazy">
         </article>
       </div>
+    </div>
+  </section>
+
+  <section class="fixes" id="fixes" aria-labelledby="fixes-title">
+    <div class="wrap">
+      <h2 id="fixes-title" class="section-title in">אחרי התרגום, עוברים עליו שוב.</h2>
+      <p class="section-sub in">בודק AI משווה את העברית למקור ומתקן פנייה, מגדר ומשמעות. אלה תיקונים אמיתיים שלו.</p>
+      <ul class="fix-list">
+        <li class="fix in">
+          <div><p class="en" lang="en">Why are you apologizing?</p><p class="from">מדברים אל נער · <bdi lang="en">Go For It, Nakamura-kun!!</bdi></p></div>
+          <div class="he"><p class="was"><span class="sr-only">לפני: </span>למה <del>את מתנצלת</del>?</p><p class="now"><span class="sr-only">אחרי: </span>למה <ins>אתה מתנצל</ins>?</p></div>
+        </li>
+        <li class="fix in">
+          <div><p class="en" lang="en">I think it's best if I'm the one who takes care of her.</p><p class="from">הדוברת היא האחות · <bdi lang="en">Chainsmoker Cat</bdi></p></div>
+          <div class="he"><p class="was"><span class="sr-only">לפני: </span>אני <del>חושב</del> שעדיף שאני אהיה <del>זה שיטפל</del> בה.</p><p class="now"><span class="sr-only">אחרי: </span>אני <ins>חושבת</ins> שעדיף שאני אהיה <ins>זו שתטפל</ins> בה.</p></div>
+        </li>
+        <li class="fix in">
+          <div><p class="en" lang="en">Two against one, is it? Fine.</p><p class="from">הסדר התהפך · <bdi lang="en">Taboo Tattoo</bdi></p></div>
+          <div class="he"><p class="was"><span class="sr-only">לפני: </span><del>אחד נגד שניים</del>, אה? טוב.</p><p class="now"><span class="sr-only">אחרי: </span><ins>שניים נגד אחד</ins>, אה? טוב.</p></div>
+        </li>
+        <li class="fix in">
+          <div><p class="en" lang="en">you can think of it as regaining an ordinary right hand.</p><p class="from">מי מקבל את היד · <bdi lang="en">Parasyte: The Maxim</bdi></p></div>
+          <div class="he"><p class="was"><span class="sr-only">לפני: </span>אפשר לומר <del>שאקבל</del> בחזרה יד ימין רגילה.</p><p class="now"><span class="sr-only">אחרי: </span>אפשר לומר <ins>שקיבלת</ins> בחזרה יד ימין רגילה.</p></div>
+        </li>
+        <li class="fix in">
+          <div><p class="en" lang="en">It's just… we had this one little incident.</p><p class="from">תקרית היא נקבה · <bdi lang="en">Blast of Tempest</bdi></p></div>
+          <div class="he"><p class="was"><span class="sr-only">לפני: </span>זה פשוט… <del>היה</del> לנו <del>איזה</del> תקרית קטנה.</p><p class="now"><span class="sr-only">אחרי: </span>זה פשוט… <ins>הייתה</ins> לנו <ins>איזו</ins> תקרית קטנה.</p></div>
+        </li>
+      </ul>
+      <p class="fine">הדוגמאות נבחרו ביד מתוך הבדיקות שלנו. הבודק לא תופס כל טעות, ולפעמים משנה גם שורה טובה. בשביל זה יש עורך.</p>
     </div>
   </section>
 
