@@ -1,4 +1,4 @@
-<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NStvYKgMCZJ1GOWR4dmL/OtMP0FVDYIKqfoA4A83y9k=' 'sha256-ofgaC7/BOhxxqo2vDBD5/2sGA64DL8cTV2tmynxjco0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>תרגום כתוביות לעברית בדפדפן | AnimeTranslator</title><meta name="description" content="מתרגמים כתוביות של כל סדרה או סרט לעברית ישר בדפדפן, חינם, עם מפתח Gemini אישי."><link rel="canonical" href="https://1pampi.github.io/translate/"><link rel="icon" href="https://1pampi.github.io/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><style>
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-06wYSJMMwhT/lYQ6W1MLWYL8g20nUv8QjMCd11LhpUM=' 'sha256-ofgaC7/BOhxxqo2vDBD5/2sGA64DL8cTV2tmynxjco0='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src https:; object-src 'none'; base-uri 'none'; form-action 'self'"><meta name="viewport" content="width=device-width, initial-scale=1"><title>תרגום כתוביות לעברית בדפדפן | AnimeTranslator</title><meta name="description" content="מתרגמים כתוביות של כל סדרה או סרט לעברית ישר בדפדפן, חינם, עם מפתח Gemini אישי."><link rel="canonical" href="https://1pampi.github.io/translate/"><link rel="icon" href="https://1pampi.github.io/favicon.ico"><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><style>
 :root{--ink:#0f1012;--surface:#18191c;--surface2:#1e2024;--accent:#ececee;--accent-hover:#fff;
 --neon:#2c2e33;--neon-bright:#5c5f66;--neon-cyan:#c9cbd1;--text:#ececee;--dim:#9b9ca3;
 --title:#fff;--positive:#4ade80;--glass:rgba(255,255,255,.035);--glass-border:rgba(255,255,255,.08);
@@ -95,6 +95,8 @@ button.btn:disabled{opacity:.4;cursor:default}
 .bar{height:8px;background:var(--surface2);border-radius:8px;overflow:hidden;margin-top:12px}
 .bar i{display:block;height:100%;width:0;background:var(--positive);transition:width .3s}
 .grid .card{cursor:pointer}
+/* A result is a button (keyboard and screen readers); it keeps the card's look. */
+:where(button.card){font:inherit;color:inherit;text-align:inherit;background:none;border:0;padding:0;width:100%}
 #status{margin-top:10px;color:var(--dim);font-size:14px;min-height:20px}
 .hidden{display:none}
 </style><script>
@@ -247,6 +249,7 @@ const asked = new URLSearchParams(location.search).get("q");
 if (asked) { $("q").value = asked; setTimeout(search, 0); }
 
 let searchTimer = null;
+let searchSeq = 0;  // a slower older answer must not replace a newer one
 $("q").addEventListener("input", () => {
   clearTimeout(searchTimer);
   searchTimer = setTimeout(search, 400);
@@ -254,18 +257,20 @@ $("q").addEventListener("input", () => {
 
 async function search() {
   const q = $("q").value.trim();
+  const seq = ++searchSeq;
   if (q.length < 2) { $("results").innerHTML = ""; return; }
   const kinds = ["series", "movie"];
   const lists = await Promise.all(kinds.map((k) =>
     fetch(`${CINEMETA}/catalog/${k}/top/search=${encodeURIComponent(q)}.json`)
       .then((r) => r.json()).then((d) => (d.metas || []).map((m) => ({ ...m, kind: k })))
       .catch(() => [])));
+  if (seq !== searchSeq) return;
   // Cinemeta's search is loose: keep names that contain a word typed.
   const words = q.toLowerCase().split(/\s+/).filter((w) => w.length > 1);
   const items = lists.flat().filter((m) => words.some((w) => (m.name || "").toLowerCase().includes(w))).slice(0, 18);
   $("results").innerHTML = items.map((m, i) =>
-    `<div class="card" data-i="${i}"><img class="poster" loading="lazy" src="${esc(m.poster || "")}" alt="">
-     <b>${esc(m.name)}</b><span class="status">${m.kind === "movie" ? "סרט" : "סדרה"}${m.releaseInfo ? " · " + esc(m.releaseInfo) : ""}</span></div>`).join("");
+    `<button type="button" class="card" data-i="${i}"><img class="poster" loading="lazy" src="${esc(m.poster || "")}" alt="">
+     <b>${esc(m.name)}</b><span class="status">${m.kind === "movie" ? "סרט" : "סדרה"}${m.releaseInfo ? " · " + esc(m.releaseInfo) : ""}</span></button>`).join("");
   document.querySelectorAll("#results .card").forEach((c) =>
     c.addEventListener("click", () => pick(items[+c.dataset.i])));
 }
@@ -455,7 +460,10 @@ $("go").addEventListener("click", async () => {
       status("מחפש כתוביות באנגלית…");
       const english = await englishFor(chosen, spot);
       if (!english) { status("לא נמצאו לפרק הזה כתוביות באנגלית. נסו פרק אחר, או את האפליקציה."); return; }
-      progress = { where, cues: parseSrt(await fetch(english.url).then((r) => r.text())), done: [] };
+      const file = await fetch(english.url);
+      const cues = file.ok ? parseSrt(await file.text()) : [];
+      if (!cues.length) { status("קובץ הכתוביות באנגלית לא נפתח. נסו שוב, או פרק אחר."); return; }
+      progress = { where, cues, done: [] };
     }
     const { cues, done } = progress;
     for (let i = done.length; i < cues.length; i += 25) {
