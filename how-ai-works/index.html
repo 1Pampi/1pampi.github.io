@@ -93,9 +93,14 @@ nav.rail button:focus-visible, .top .btn:focus-visible, .cta a:focus-visible { o
   .card { transform: none !important; opacity: 1 !important; }
   .scroll-hint i { animation: none; }
 }
+  .skip{position:absolute;inset-inline-start:12px;top:-60px;z-index:50;padding:10px 16px;border-radius:10px;background:#fff;color:#111;font-weight:700}
+  .skip:focus{top:12px}
+  .legal{display:flex;flex-wrap:wrap;gap:16px;margin-top:18px;font-size:14px}
+  .legal a{color:inherit}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">דילוג לתוכן הראשי</a>
 <canvas id="space" aria-hidden="true"></canvas>
 <div class="vignette"></div>
 
@@ -106,7 +111,7 @@ nav.rail button:focus-visible, .top .btn:focus-visible, .cta a:focus-visible { o
   <a class="btn" href="/">לאתר</a>
 </header>
 
-<main>
+<main id="main" tabindex="-1">
   <section class="stage hero" id="s0" data-stage="0">
     <div class="card">
       <div class="num">מסע של שורה אחת</div>
@@ -174,8 +179,7 @@ nav.rail button:focus-visible, .top .btn:focus-visible, .cta a:focus-visible { o
       <div class="num">שלב 07 · הבודק</div>
       <h2 id="h7">בינה מלאכותית שבודקת את עצמה</h2>
       <p>אחרי התרגום עובר בודק נפרד על כל הפרק ומחפש טעויות: זכר ונקבה, פנייה לא נכונה, שורה שלא תורגמה, משמעות שהתהפכה.</p>
-      <p>בדקנו אותו בצורה הוגנת: שתלנו טעויות בכוונה בתרגום טוב, וספרנו כמה הוא מוצא.</p>
-      <div class="fact"><b>96%-100%</b><span>מהטעויות שנשתלו נתפסו (לפני השיפור: 78%)</span></div>
+      <p>הוא תופס הרבה טעויות, אבל לא את כולן. תרגום חשוב כדאי לקרוא גם בעצמכם.</p>
     </div>
   </section>
 
@@ -204,6 +208,7 @@ nav.rail button:focus-visible, .top .btn:focus-visible, .cta a:focus-visible { o
       <p>קובץ כתוביות ליד הפרק, כתוביות צרובות בתוך הסרטון, ספריית קהילה עם ציון איכות, ותוסף לסטרימיו שמראה את התרגום מיד.</p>
       <p>הכול בחינם, והמפתח שלכם נשאר במחשב שלכם.</p>
       <div class="cta"><a class="primary" href="/#download">להורדת האפליקציה</a><a class="ghost" href="/translate/">לתרגם בדפדפן</a></div>
+      <p class="legal"><a href="/accessibility">הצהרת נגישות</a><a href="/privacy">מדיניות פרטיות</a><a href="/terms">תנאי שימוש</a></p>
     </div>
   </section>
 </main>
