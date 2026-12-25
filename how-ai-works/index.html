@@ -15,7 +15,7 @@
 <style>
 :root {
   --bg: #0d0e10; --surface: #17191d; --line: #2a2d33; --text: #ececee; --muted: #a3a6ad;
-  --accent: #2dd4bf; --accent-2: #f5b84b; --warn: #fb7185; --ok: #4ade80;
+  --accent: #ffd23f; --accent-2: #c9cbd1; --warn: #fb7185; --ok: #4ade80;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
@@ -46,7 +46,7 @@ section.stage:nth-of-type(even) { justify-content: flex-end; }
 .fact b { font-size: 34px; color: var(--accent); font-weight: 800; white-space: nowrap; }
 .fact span { color: var(--muted); font-size: 15px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-.chip { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: rgba(45,212,191,.1); color: var(--accent); border: 1px solid rgba(45,212,191,.25); }
+.chip { font-size: 13px; padding: 5px 11px; border-radius: 999px; background: rgba(255,210,63,.1); color: var(--accent); border: 1px solid rgba(255,210,63,.25); }
 
 .hero { justify-content: center !important; text-align: center; }
 .hero .card { width: min(760px, 100%); background: none; border: 0; box-shadow: none; backdrop-filter: none; }
@@ -72,13 +72,13 @@ section.stage:nth-of-type(even) { justify-content: flex-end; }
 nav.rail { position: fixed; bottom: 18px; inset-inline: 0; z-index: 4; display: flex; justify-content: center; }
 nav.rail ol { list-style: none; margin: 0; padding: 8px 14px; display: flex; gap: 6px; border-radius: 999px; background: rgba(23,25,29,.75); border: 1px solid var(--line); backdrop-filter: blur(8px); }
 nav.rail button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--muted); font: 600 11px "Rubik", sans-serif; cursor: pointer; padding: 0; transition: all .25s; }
-nav.rail button[aria-current="step"] { background: var(--accent); color: #042f2c; border-color: var(--accent); transform: scale(1.15); }
+nav.rail button[aria-current="step"] { background: var(--accent); color: #07080a; border-color: var(--accent); transform: scale(1.15); }
 nav.rail button:hover { border-color: var(--accent); }
 nav.rail button:focus-visible, .top .btn:focus-visible, .cta a:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 3px; }
 
 .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
 .cta a { text-decoration: none; padding: 12px 20px; border-radius: 12px; font-weight: 700; }
-.cta .primary { background: var(--accent); color: #042f2c; }
+.cta .primary { background: var(--accent); color: #07080a; }
 .cta .ghost { border: 1px solid var(--line); color: var(--text); }
 
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -299,7 +299,7 @@ nav.rail button:focus-visible, .top .btn:focus-visible, .cta a:focus-visible { o
   const P = [];                       // [x, y, z, station, hue]
   const EDGES = [];                   // pairs of point indexes (constellation)
   const rnd = (a, b) => a + Math.random() * (b - a);
-  const TEAL = [45, 212, 191], GOLD = [245, 184, 75], ROSE = [251, 113, 133], GREEN = [74, 222, 128];
+  const TEAL = [255,210,63], GOLD = [201,203,209], ROSE = [251, 113, 133], GREEN = [74, 222, 128];
   function add(x, y, z, st, col) { P.push([x, y, z + st * GAP, st, col || TEAL]); return P.length - 1; }
 
   const shape = [
@@ -393,7 +393,7 @@ nav.rail button:focus-visible, .top .btn:focus-visible, .cta a:focus-visible { o
     for (const [a1, b1] of EDGES) {
       if (proj[a1 * 3 + 2] < 0 || proj[b1 * 3 + 2] < 0) continue;
       const al = Math.min(.5, proj[a1 * 3 + 2] * 0.6);
-      ctx.strokeStyle = `rgba(245,184,75,${al})`;
+      ctx.strokeStyle = `rgba(201,203,209,${al})`;
       ctx.beginPath(); ctx.moveTo(proj[a1 * 3], proj[a1 * 3 + 1]); ctx.lineTo(proj[b1 * 3], proj[b1 * 3 + 1]); ctx.stroke();
     }
     for (let i = 0; i < P.length; i++) {

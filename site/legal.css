@@ -2,7 +2,7 @@
    the site's own tokens, plain reading layout, keyboard-visible focus. */
 :root {
   --bg: #0d0e10; --surface: #17191d; --line: rgba(236, 236, 238, 0.12);
-  --text: #ececee; --muted: #b4b7bd; --accent: #2dd4bf; --accent-ink: #042f2c;
+  --text: #ececee; --muted: #b4b7bd; --accent: #ffd23f; --accent-ink: #07080a;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
