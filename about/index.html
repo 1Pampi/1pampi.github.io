@@ -77,7 +77,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,400;0,500;0,700;0,800;1,700&display=swap" rel="stylesheet">
-<script src="https://unpkg.com/@phosphor-icons/web@2.1.1/src/index.js" integrity="sha384-cPFV+/abYd3INVFHPmSKpBmcnH+Q+bTZW7dv/EiuShUNPkHyFmRF8PsL7Ibfvunk" crossorigin="anonymous"></script>
 <style>
 :root {
   --bg: #0d0e10;
@@ -403,8 +402,9 @@ html.still *, html.still *::before, html.still *::after { animation-play-state: 
   .btn, .cell { transition: none; }
 }
 </style>
+<link rel="stylesheet" href="/site/icons.css">
 <!-- Checked before it runs: a changed copy on the CDN is refused (an audit, 25.11.2026). -->
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" integrity="sha384-61S/Nu32S3E5+n+KpCOTb2eRYps6fVKm+9Gz1QBvSePFthb46f063Aa/qe/lykFZ" crossorigin="anonymous">
+<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js" integrity="sha384-8/hf5tabFfIo0BPku31TKUvGIKpWGYaMwNtlSNqNyZzXgZCMd4lnOGWbJElML9dv" crossorigin="anonymous">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"><style>
 :root{--bg:#07080a!important;--bg-2:#0b0c0f!important;--surface:#0f1013!important;
 --accent:#ffd23f!important;--accent-ink:#07080a!important;--muted:#9b9ca3!important}
@@ -506,7 +506,7 @@ padding:6px}.rail .home,.rail .spacer{display:none}.rail .nav{width:auto;flex:1}
             <div class="chrome"><i class="ph-fill ph-play"></i><span class="track"><span></span></span><i class="ph-bold ph-subtitles"></i></div>
           </div>
           <div class="addon-card">
-            <img src="/site/stremio_logo.png" alt="" width="64" height="64">
+            <img src="/site/stremio_logo_small.webp" alt="" width="64" height="64">
             <div><strong>AnimeTranslator</strong><span>כתוביות בעברית · Stremio</span></div>
             <span class="pill">Install</span>
           </div>
@@ -743,7 +743,7 @@ padding:6px}.rail .home,.rail .spacer{display:none}.rail .nav{width:auto;flex:1}
 <script type="module">
 // The hero: Hebrew subtitle lines orbiting a glowing ring - what the app does,
 // in 3D. Paused off-screen; a single still frame under reduced motion.
-import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js";
+import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js";
 
 const canvas = document.getElementById("scene");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
