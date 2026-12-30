@@ -1,0 +1,84 @@
+/* Phosphor Icons 2.1.1 (https://phosphoricons.com), only the icons our pages show.
+   Before this file a visitor loaded all of them, in six styles: 528 KB.
+   A new icon: add its rule from the package, and its letter with
+   pyftsubset Phosphor-Bold.woff2 --unicodes=... --flavor=woff2
+
+   MIT License
+
+   Copyright (c) 2020-2021 Phosphor Icons
+
+   Permission is hereby granted, free of charge, to any person obtaining a copy
+   of this software and associated documentation files (the "Software"), to deal
+   in the Software without restriction, including without limitation the rights
+   to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+   copies of the Software, and to permit persons to whom the Software is
+   furnished to do so, subject to the following conditions:
+
+   The above copyright notice and this permission notice shall be included in all
+   copies or substantial portions of the Software.
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+   OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+   SOFTWARE.
+*/
+@font-face {
+  font-family: "Phosphor-Bold";
+  src: url("data:font/woff2;base64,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") format("woff2");
+  font-weight: normal; font-style: normal; font-display: block;
+}
+.ph-bold {
+  font-family: "Phosphor-Bold" !important;
+  font-style: normal; font-weight: normal; font-variant: normal; text-transform: none;
+  letter-spacing: 0; line-height: 1;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+.ph-bold.ph-arrow-up-left:before { content: "\e090"; }
+.ph-bold.ph-copy:before { content: "\e1ca"; }
+.ph-bold.ph-download-simple:before { content: "\e20c"; }
+.ph-bold.ph-film-slate:before { content: "\e8c2"; }
+.ph-bold.ph-globe:before { content: "\e288"; }
+.ph-bold.ph-pause:before { content: "\e39e"; }
+.ph-bold.ph-play:before { content: "\e3d0"; }
+.ph-bold.ph-plus-circle:before { content: "\e3d6"; }
+.ph-bold.ph-popcorn:before { content: "\eb4e"; }
+.ph-bold.ph-puzzle-piece:before { content: "\e596"; }
+.ph-bold.ph-subtitles:before { content: "\e1a8"; }
+.ph-bold.ph-wrench:before { content: "\e5d4"; }
+@font-face {
+  font-family: "Phosphor-Fill";
+  src: url("data:font/woff2;base64,d09GMgABAAAAAAL8AA0AAAAABfQAAAKsAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGxAcGgZgADwRCAqCJIIYATYCJAMICwgABCAFhHYHIBv9BACeg3HjXOJSmEXYDtFr4mXlcsfD92u/c3ffF8UlkTUyP2Fdm1UiTbx5hciQwk8ZIpEh78+Py3fgVKE/I0H6N+jf9g9yWhIj1JfFeExLcUSTu18agBewBlxB6w+cUwfeWEU2tArasF/2Bm496cDGj+IKvd8GfPp1k+HFB8RDtjTztVSgrqkN6H2GpWOcEpMG+ADyvIg3KJG9M3/xivPFr6UIOLlehZ0L/WB1i65OKQ4EB98XZhUCGXIMYgkVsi0A5TBkVRr/BdKcvsxugNWHENGkB00os3c5AR4ASIBMTE+XOrdmw+HZMNzMRSJzkaRHUSwmijHiFkejOCo8mN3fr28dDgc+PAz/fUrPwdCO6OgIz711sz947veH72YwdPsXidjhXXCCkUjqvxwa1h/cskLGbL6OR9BInk6XB32MqT1iCphBOOaACdCIVjuCtnnAf389FzzeVw+sTdMwL2W+pdXBoc+vSz0vst0ErXlEX3/o7AZbUPs7Ecvpe+6bjDt5gSCdrdd9JPcBgEA29pHYWLGW1vrPT0rgu2ryHPBeRTdF3kVVBoK/VoqEokghuD+IBIcBgTx2IRkEt6zlE3KRapgEnAnjsplM2+p0HptOwpQM650uC1OzapGpu7DNNCwmebopTEs51ua1vTF6YZKMlpEOl2+ADNmgpWGMf061fnIqKtMoKTMVwgCjDIzktDSQBjXqzdISkyOMkH4GctQmpAQyiFKhNAhkkQyhIdUFkcymjZyYAUjvS9OIUHfi2e/ofUeUpQ/PPpuU0DrjmyBSVMtICNPIxOy7/aUxWloaNWRMTHSMmtWqpfsGZieRUQ3LrzZmyOyzhxgQVjWk5ExkzMTMjChDlciEIqPWoPdNVx9gLVmT0iF7ktZSI4xf3aDWqCE9+oyb0YfFAQA=") format("woff2");
+  font-weight: normal; font-style: normal; font-display: block;
+}
+.ph-fill {
+  font-family: "Phosphor-Fill" !important;
+  font-style: normal; font-weight: normal; font-variant: normal; text-transform: none;
+  letter-spacing: 0; line-height: 1;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+.ph-fill.ph-check-circle:before { content: "\e184"; }
+.ph-fill.ph-play:before { content: "\e3d0"; }
+@font-face {
+  font-family: "Phosphor-Duotone";
+  src: url("data:font/woff2;base64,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") format("woff2");
+  font-weight: normal; font-style: normal; font-display: block;
+}
+.ph-duotone {
+  font-family: "Phosphor-Duotone" !important;
+  font-style: normal; font-weight: normal; font-variant: normal; text-transform: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+.ph-duotone.ph-globe-hemisphere-east:before { content: "\e28a"; opacity: 0.2; }
+.ph-duotone.ph-globe-hemisphere-east:after { content: "\e28b"; margin-left: -1em; }
+.ph-duotone.ph-key:before { content: "\e2d6"; opacity: 0.2; }
+.ph-duotone.ph-key:after { content: "\e2d7"; margin-left: -1em; }
+.ph-duotone.ph-music-notes:before { content: "\e340"; opacity: 0.2; }
+.ph-duotone.ph-music-notes:after { content: "\e341"; margin-left: -1em; }
+.ph-duotone.ph-pencil-simple-line:before { content: "\ebc6"; opacity: 0.2; }
+.ph-duotone.ph-pencil-simple-line:after { content: "\ebc7"; margin-left: -1em; }
+.ph-duotone.ph-users-three:before { content: "\e68e"; opacity: 0.2; }
+.ph-duotone.ph-users-three:after { content: "\e68f"; margin-left: -1em; }
